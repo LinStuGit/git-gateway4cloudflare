@@ -1,0 +1,39 @@
+name = "git-gateway-service"
+version = "4.2.0"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+account_id = ""
+
+[vars]
+ENVIRONMENT = "production"
+
+# 环境变量配置 (推荐方式)
+# 以下环境变量可在 Cloudflare Dashboard 中配置，或者使用 wrangler secret put
+#
+# 需要配置的 secrets:
+# - ADMIN_PASSWORD: 管理员密码（如果不配置，默认为 admin123）
+# - GITHUB_PAT: GitHub Personal Access Token (必填)
+# - COMMITTER_NAME: Git 提交者名称（可选）
+# - COMMITTER_EMAIL: Git 提交者邮箱（可选）
+
+# 设置 secrets 的命令:
+# npx wrangler secret put ADMIN_PASSWORD
+# npx wrangler secret put GITHUB_PAT
+# npx wrangler secret put COMMITTER_NAME
+# npx wrangler secret put COMMITTER_EMAIL
+
+# 仓库信息获取方式:
+# - 仓库信息（owner 和 repo）从 Netlify CMS 的 config.yml 中获取
+#   配置示例: backend.repo: LinStuGit/hexo
+# - gateway_url 配置:
+#       gateway_url: https://auth.linthu.cn/git/github  (推荐)
+#      请求格式: https://auth.linthu.cn/git/github/LinStuGit/hexo/contents/source/_posts
+# - Netlify CMS 初始化时会上传 config.yml 到 POST /admin/config 端点
+
+
+[build]
+command = "npm install"
+
+[build.upload]
+format = "modules"
+main = "./src/index.js"
